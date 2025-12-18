@@ -1,0 +1,39 @@
+<div class="card">
+  <h2>Tipos de corte</h2>
+  <form (ngSubmit)="guardar()" [formGroup]="form">
+    <label>Nombre</label>
+    <input type="text" formControlName="tipoDeCorte" required />
+    <label>Precio</label>
+    <input type="number" step="0.01" min="0.01" formControlName="precioServicio" required />
+    <div class="toolbar">
+      <button type="submit">{{ selectedId ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="secondary" (click)="cancelar()">Limpiar</button>
+    </div>
+    <div *ngIf="mensajeError" style="color:#fca5a5">{{ mensajeError }}</div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Listado</h3>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tipos()">
+        <td>{{ t.idTipoDeCorte }}</td>
+        <td>{{ t.tipoDeCorte }}</td>
+        <td>{{ t.precioServicio | currency:'ARS':'symbol':'1.2-2' }}</td>
+        <td class="actions">
+          <button type="button" class="secondary" (click)="editar(t)">Editar</button>
+          <button type="button" (click)="eliminar(t)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

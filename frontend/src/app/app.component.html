@@ -1,0 +1,13 @@
+<main class="layout">
+  <header>
+    <h1>{{ title }}</h1>
+    <nav>
+      <a routerLink="/tipos" routerLinkActive="active">Tipos de corte</a>
+      <a routerLink="/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/reporte" routerLinkActive="active">Reporte diario</a>
+    </nav>
+  </header>
+  <section class="content">
+    <router-outlet></router-outlet>
+  </section>
+</main>

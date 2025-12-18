@@ -1,0 +1,20 @@
+<div class="card">
+  <h2>Clientes atendidos por dia</h2>
+  <div *ngIf="mensajeError" style="color:#fca5a5">{{ mensajeError }}</div>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Cantidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of datos()">
+        <td>{{ r.fecha | date:'yyyy-MM-dd' }}</td>
+        <td>{{ r.cantidad }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <label>Total clientes atendidos</label>
+  <input type="text" [value]="total()" readonly />
+</div>
